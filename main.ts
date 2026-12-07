@@ -1,0 +1,6 @@
+// Writes a reusable formula that locks character, sound, and quality for AI animation video.
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, "Rerun formula. Tools: ref I2V (Kling/Runway/Luma), 1 TTS, CapCut. 1080x1920, 24fps, 5s/scene.\nCHAR: Each prompt: \"Milo, small orange tabby, big green eyes, blue knitted scarf\" + milo_ref.png (front 3/4, seed 4217) + seed 4217. No fur/eyes/scarf/seed change.\nSOUND: Milo voice: warm mid meow, pitch -2, speed 0.95. SFX: soft rain -18dB all scenes; umbrella rustle S3. Music: C-major piano 4-bar loop -22dB, +3dB swell at lantern light.\nQUALITY: 9:16 24fps, Pixar-style 3D, soft warm light, motion 0.35, slow ease, light grain. Prompt=[sheet][action][weather/light][camera]+match milo_ref.png, seed 4217, quality lock.\nAPPLY (Milo and the Rain Lantern):\nS1: alone on wet stone, lantern unlit, gentle rain, slow side track.\nS2: same locks; lantern ignites warm gold; rain to sparkles; slow push-in; piano swell; one warm meow.\nS3: same locks; share light under one big umbrella; slow orbit; rustle + meow.\nCARRY: Keep all locks. One LUT on all. Drift: regen that scene only, same ref+seed; no new seed.");
